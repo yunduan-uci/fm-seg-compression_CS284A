@@ -1,0 +1,12 @@
+# data, checkpoints and logs are not part of the repository
+ISIC2018/
+data/
+runs/
+logs/
+*.pt
+*.pth
+*.ts
+*.zip
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
