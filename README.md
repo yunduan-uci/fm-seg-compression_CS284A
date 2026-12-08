@@ -11,7 +11,7 @@ Euler steps, and compare each compressed model with the full one from the same n
 
 ## Main findings (test split, 1,000 images)
 
-| | |
+| Question | Finding |
 |---|---|
 | Compression error vs. steps | The gap between compressed and full model is **largest at 1 step** for every method and shrinks with more steps (INT8: ~3.3 → 2.1 px; prune to 0.25: ~9.7 → 6.6 px). Dice change stays within ±0.015 at every step count. |
 | Number of steps | With one annotation per image, **1 step is the most accurate** (width 0.5, mean of 5 samples: Dice 0.876 at 1 step vs. 0.861 at 32). Averaging 5 samples stabilises multi-step results (32 steps: Dice 0.840 → 0.861, HD95 28.7 → 22.1 px). |
@@ -20,7 +20,12 @@ Euler steps, and compare each compressed model with the full one from the same n
 | Best setting | Width 0.5 trained directly + INT8, 1 step: **46 ms per image on CPU** (vs. 73 s for full model, 32 steps × 5 samples), Dice 0.868. |
 | Baseline | Discriminative U-Net: Dice 0.881 [0.872–0.889]; our flow model: 0.876 [0.867–0.884]. |
 
+![Ground truth vs. full, INT8 and pruned models on a small, medium and large lesion](figures_fm2/qualitative.png)
+
+*Small and medium lesions are traced almost perfectly by every model; on large, faint lesions the pruned model misses much of the inside (right: worst case).*
+
 Result files are in `results/`, figures in `figures_fm2/`.
+Files without the `fm2_` prefix (`test.csv`, `bench.csv`, `bench_int8.csv`, `variants_val.csv`) are from the earlier v1 model and the design-selection runs.
 
 ## Setup
 ```
